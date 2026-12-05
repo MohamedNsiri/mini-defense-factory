@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["cve", "urgence", "preuves", "lots", "delai", "justification", "ecarts_cmdb"],
+  "properties": {
+    "cve": {"type": "string"},
+    "resume": {"type": "string"},
+    "urgence": {"enum": ["critique", "eleve", "moyen", "faible"]},
+    "delai": {"type": "string"},
+    "justification": {"type": "array", "items": {"type": "string"}},
+    "preuves": {
+      "type": "object",
+      "required": ["exposition", "exploitabilite"],
+      "properties": {
+        "exposition": {"type": "array", "items": {"$ref": "#/definitions/evidence"}},
+        "exploitabilite": {"type": "array", "items": {"$ref": "#/definitions/evidence"}}
+      }
+    },
+    "lots": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["machines", "responsable", "plan"],
+        "properties": {
+          "machines": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "responsable": {"type": "string"},
+          "zone": {"type": "string"},
+          "fenetre_maintenance": {"type": "string"},
+          "plan": {"type": "string"}
+        }
+      }
+    },
+    "contournement": {"type": "string"},
+    "ecarts_cmdb": {"type": "array", "items": {"type": "string"}}
+  },
+  "definitions": {
+    "evidence": {"type": "object", "required": ["source", "detail"], "properties": {
+      "source": {"type": "string"}, "detail": {"type": "string"}
+    }}
+  }
+}
