@@ -26,7 +26,7 @@ SCAN_DIR = ROOT / "results" / "level1"
 OUT = ROOT / "results" / "tp3"
 TICKETS = ROOT / "tickets" / "tp3"
 SCHEMA_PATH = ROOT / "agent" / "tp3_ticket.schema.json"
-PROMPT_PATH = ROOT / "agent" / "TP3_PROMPT.md"
+PROMPT_PATH = ROOT / "agent" / "consignes" / "tp3_prompt.md"
 
 
 def load_json(path, default=None):
