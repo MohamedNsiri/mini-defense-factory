@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CMDB = ROOT / "cmdb.csv"
+CMDB = ROOT / "cmdb" / "cmdb.csv"
 RESULTS = ROOT / "results" / "level1"
 VEILLE = ROOT / "veille" / "instantane"
 TICKETS = ROOT / "tickets"
@@ -38,22 +38,22 @@ def main():
         machines = list(csv.DictReader(fichier))
 
     for machine in machines:
-        asset = machine["asset"]
+        asset = machine["nom"]
         ip = machine["ip"]
-        version = machine["version"]
+        version = machine["version_declaree"]
         service = machine["service"]
         criticite = machine["criticite"]
-        responsable = machine["responsable"]
+        responsable = machine["contact"]
         maintenance = machine["fenetre_maintenance"]
         zone = machine["zone"]
 
         affected = (
-            service == "Apache HTTP Server"
+            service == "apache httpd"
             and version == VERSION_VULNERABLE
         )
 
         # Vérifier si l'adresse IP apparaît dans les résultats Nmap.
-        scan = nmap_dmz if zone == "DMZ" else nmap_interne
+        scan = nmap_dmz if zone == "dmz" else nmap_interne
         expose = ip in scan and "80/tcp" in scan
 
         # Seul un résultat Nuclei positif confirme l'exploitation
